@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>STG Cloud</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header><div class="brand">☁️ STG Cloud</div><button id="logout" class="hidden">Log out</button></header>
+  <main>
+    <section id="auth" class="panel">
+      <h1>Your personal cloud</h1>
+      <p>Sign up or log in with your email and an STG Cloud password.</p>
+      <label>Email<input id="email" type="email" placeholder="you@gmail.com" autocomplete="email"></label>
+      <label>Password<input id="password" type="password" placeholder="Create your own password" autocomplete="current-password"></label>
+      <div class="actions"><button id="signup">Create account</button><button id="login" class="secondary">Log in</button></div>
+      <p class="hint">Use a password different from your Gmail password.</p>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="welcome"><div><h1>My Cloud</h1><p id="userEmail"></p></div></div>
+      <section class="panel">
+        <h2>Upload photos</h2>
+        <input id="photos" type="file" accept="image/*" multiple>
+        <button id="upload">Upload selected photos</button>
+        <p class="hint">Large uploads depend on your Supabase storage plan and limits.</p>
+      </section>
+      <section class="panel">
+        <h2>My stories</h2>
+        <input id="storyTitle" placeholder="Story title">
+        <textarea id="storyText" rows="4" placeholder="Write your story here..."></textarea>
+        <button id="saveStory">Save story</button>
+        <div id="stories" class="stories"></div>
+      </section>
+      <section class="panel">
+        <h2>My photos</h2>
+        <div id="gallery" class="gallery"></div>
+      </section>
+    </section>
+    <p id="status" role="status"></p>
+  </main>
+  <footer>STG Cloud · Your files are stored in your connected Supabase project.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
